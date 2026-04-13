@@ -36,7 +36,7 @@ dependencies {
 	
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-    implementation files(files('libs/petsmod-0.6.6-26.1-beta.jar'))
+    implementation files(files('libs/petsmod-0.7.1-26.1.1.jar'))
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
@@ -89,4 +89,9 @@ publishing {
 		// The repositories here will be used for publishing your artifact, not for
 		// retrieving dependencies.
 	}
+}
+fabricApi {
+    configureDataGeneration() {
+        client = true
+    }
 }

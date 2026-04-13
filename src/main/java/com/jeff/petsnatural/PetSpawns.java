@@ -1,29 +1,31 @@
 package com.jeff.petsnatural;
 
 import com.jeff.pets.PetsInitializer;
-import com.jeff.pets.custom.Racoon;
+import com.jeff.pets.mob.custom.aquatic.DumboOctopus;
+import com.jeff.pets.mob.custom.aquatic.Koi;
+import com.jeff.pets.mob.custom.aquatic.Stingray;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectionContext;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys;
-import net.minecraft.data.worldgen.Structures;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.SpawnPlacementTypes;
-import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.SpawnUtil;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.animal.Animal;
-import net.minecraft.world.entity.animal.polarbear.PolarBear;
+import net.minecraft.world.entity.animal.fish.Salmon;
+import net.minecraft.world.entity.animal.fish.WaterAnimal;
+import net.minecraft.world.entity.animal.squid.Squid;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.structure.Structure;
-import net.minecraft.world.level.levelgen.structure.StructureSet;
-
-import java.util.function.Predicate;
-
-import static net.minecraft.tags.PoiTypeTags.VILLAGE;
+import org.jetbrains.annotations.NotNull;
 
 public class PetSpawns {
     public static void addPetSpawns() {
@@ -42,11 +44,43 @@ public class PetSpawns {
         SpawnPlacements.register(PetsInitializer.RACOON, SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.WORLD_SURFACE, (racoon, serverLevel, reason, pos, random) -> {
                     boolean isInVillage;
-                        isInVillage = ((ServerLevel) serverLevel).structureManager()
-                                .getStructureWithPieceAt(pos, StructureTags.VILLAGE).isValid();
+                    isInVillage = ((ServerLevel) serverLevel).structureManager()
+                            .getStructureWithPieceAt(pos, StructureTags.VILLAGE).isValid();
                     return isInVillage && Animal.checkAnimalSpawnRules(racoon, serverLevel, reason, pos, random);
                 }
         );
+        //either the spawnplacementtype was the issue or the boolean below
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.KOI, 300, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.KOI, 200, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER),
+                MobCategory.CREATURE, PetsInitializer.KOI, 200, 2, 4);
+        SpawnPlacements.register(PetsInitializer.KOI, SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.OCEAN_FLOOR, PetSpawns::checkSurfaceWaterAnimalSpawnRules);
 
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.DUMBO_OCTOPUS, 150, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.DUMBO_OCTOPUS, 150, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER),
+                MobCategory.CREATURE, PetsInitializer.DUMBO_OCTOPUS, 150, 2, 4);
+        SpawnPlacements.register(PetsInitializer.DUMBO_OCTOPUS, SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.OCEAN_FLOOR, PetSpawns::checkSurfaceWaterAnimalSpawnRules);
+
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.STINGRAY, 50, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_DEEP_OCEAN),
+                MobCategory.CREATURE, PetsInitializer.STINGRAY, 50, 2, 4);
+        BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.RIVER),
+                MobCategory.CREATURE, PetsInitializer.STINGRAY, 50, 2, 4);
+        SpawnPlacements.register(PetsInitializer.STINGRAY, SpawnPlacementTypes.NO_RESTRICTIONS,
+                Heightmap.Types.OCEAN_FLOOR, PetSpawns::checkSurfaceWaterAnimalSpawnRules);
+}
+    public static boolean checkSurfaceWaterAnimalSpawnRules(final EntityType<? extends @NotNull Entity> type, final LevelAccessor level, final EntitySpawnReason spawnReason, final BlockPos pos, final RandomSource random) {
+        int seaLevel = level.getSeaLevel();
+        int minSpawnLevel = seaLevel - 13;
+        //return pos.getY() >= minSpawnLevel && pos.getY() <= seaLevel && level.getFluidState(pos.below()).is(FluidTags.WATER) && level.getBlockState(pos.above()).is(Blocks.WATER);
+        return true;
     }
 }

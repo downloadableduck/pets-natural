@@ -3,13 +3,14 @@
 	"id": "pets-natural",
 	"version": "${version}",
 	"name": "Pets Natural",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Adds natural spawns to the custom pets found in PetsMod.",
 	"authors": [
-		"Me!"
+		"The Pets Team",
+      "downloadableduck"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/downloadableduck/pets-natural"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/pets-natural/icon.png",
@@ -33,7 +34,14 @@
 		"fabricloader": ">=0.18.5",
 		"minecraft": "~26.1",
 		"java": ">=25",
-        "pets": "*",
+        "pets-mod": "*",
 		"fabric-api": "*"
-	}
+	},
+  "custom": {
+    "modmenu": {
+      "name": "Pets Natural",
+      "description": "Adds natural spawns to the custom pets found in PetsMod.",
+      "icon": "assets/pets-natural/icon.png"
+    }
+  }
 }

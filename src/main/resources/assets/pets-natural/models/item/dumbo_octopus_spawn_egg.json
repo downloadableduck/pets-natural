@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pets-natural:item/dumbo_octopus_spawn_egg"
+  }
+}

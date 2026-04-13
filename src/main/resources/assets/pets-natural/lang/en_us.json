@@ -1,5 +1,9 @@
 {
   "item.pets-natural.duck_spawn_egg": "Duck Spawn Egg",
   "item.pets-natural.racoon_spawn_egg": "Racoon Spawn Egg",
-  "item.pets-natural.penguin_spawn_egg": "Penguin Spawn Egg"
+  "item.pets-natural.penguin_spawn_egg": "Penguin Spawn Egg",
+  "item.pets-natural.dumbo_octopus_spawn_egg": "Dumbo Octopus Spawn Egg",
+  "item.pets-natural.koi_spawn_egg": "Koi Spawn Egg",
+  "item.pets-natural.stingray_spawn_egg": "Stingray Spawn Egg",
+  "item.pets-natural.raw_koi": "Raw Koi"
 }
