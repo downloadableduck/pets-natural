@@ -1,5 +1,6 @@
 package com.jeff.petsnatural;
 
+import com.jeff.pets.PetsClientInitializer;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
@@ -15,6 +16,7 @@ public class PetsNatural implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+        PetsClientInitializer.ADDONS.add(MOD_ID);
 
         PetSpawns.addPetSpawns();
         PetItems.initialize();

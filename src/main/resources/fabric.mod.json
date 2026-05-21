@@ -39,9 +39,10 @@
 	},
   "custom": {
     "modmenu": {
-      "name": "Pets Natural",
-      "description": "Adds natural spawns to the custom pets found in PetsMod.",
-      "icon": "assets/pets-natural/icon.png"
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/pets-natural"
+      },
+      "parent": "pets-mod"
     }
   }
 }
