@@ -11,6 +11,11 @@ base {
 }
 
 repositories {
+	maven { url "https://maven.shedaniel.me/" }
+	maven { url "https://maven.terraformersmc.com/" }
+	maven { url "https://maven.isxander.dev/releases" }
+	maven { url "https://api.modrinth.com/maven"}
+
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -35,12 +40,14 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    implementation files(files('libs/petsmod-0.7.1-26.1.1.jar'))
-
+	implementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-	
+	implementation("com.terraformersmc:modmenu:${project.modmenu_version}")
+	implementation "dev.isxander:yet-another-config-lib:${project.yacl_version}"
+	implementation "maven.modrinth:pets-mod:${project.petsmod_version}"
+	//implementation "maven.modrinth:pets-mod:${project.petsmod_version}:sources"
+	// Fabric API. This is technically optional, but you probably want it anyway.
 }
 
 processResources {
