@@ -1,6 +1,6 @@
 package com.jeff.petsnatural;
 
-import com.jeff.pets.PetsClientInitializer;
+import com.jeff.pets.client.PetsClientInitializer;
 import net.fabricmc.api.ModInitializer;
 
 import org.slf4j.Logger;
