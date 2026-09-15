@@ -8,14 +8,14 @@
         "element_type": "minecraft:single_pool_element",
         "location": "pets-natural:koi_pond",
         "projection": "rigid",
-        "processors":
-        [{
-          "processor_type": "minecraft:block_ignore",
-          "blocks": [
-            {
-              "Name": "minecraft:air"
-            }]
-        }]
+        "processors": [
+          {
+            "processor_type": "minecraft:block_ignore",
+            "blocks": [
+              "minecraft:air"
+            ]
+          }
+        ]
       }
     }
   ]

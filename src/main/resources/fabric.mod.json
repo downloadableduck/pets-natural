@@ -5,7 +5,7 @@
 	"name": "Pets Natural",
 	"description": "Adds natural spawns to the custom pets found in PetsMod.",
 	"authors": [
-		"The Pets Team",
+      "The Pets Team",
       "downloadableduck"
 	],
 	"contact": {
@@ -32,7 +32,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.18.5",
-		"minecraft": ">=26.1",
+		"minecraft": ">=26.3",
 		"java": ">=25",
         "pets-mod": ">=0.8.0",
 		"fabric-api": "*"
